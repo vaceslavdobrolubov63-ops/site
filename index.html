@@ -2351,6 +2351,268 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
     transition: none;
   }
 }
+
+/* =================================
+   SERVICES — HOVER & PRICE FONT
+   ================================= */
+.svc-card {
+  overflow: hidden;
+  transition: border-color .28s ease, background .28s ease, box-shadow .28s ease, opacity .7s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.svc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.svc-card > * {
+  position: relative;
+  z-index: 1;
+}
+.svc-card i,
+.svc-price {
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), color .25s ease;
+}
+.svc-card i {
+  display: inline-block;
+  width: fit-content;
+}
+.svc-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--card));
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .24), 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+html[data-theme="light"] .svc-card:hover {
+  box-shadow: 0 18px 38px rgba(100, 65, 55, .14), 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.svc-card:hover::before {
+  opacity: 1;
+}
+.svc-card:hover i {
+  transform: scale(1.12) translateY(-2px);
+}
+.svc-card:hover .svc-price {
+  color: var(--accent);
+}
+.svc-price {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.2;
+}
+.svc-price small {
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .svc-price {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-card,
+  .svc-card::before,
+  .svc-card i,
+  .svc-price {
+    transition: none;
+  }
+}
+
+/* =================================
+   REQUESTS — INFORMATIVE PILLARS
+   ================================= */
+.req-pro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.req-pro-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color .28s ease, background .28s ease, box-shadow .28s ease, opacity .7s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.req-pro-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--shadow);
+}
+.req-pro-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.req-pro-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.req-pro-badge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.req-pro-card h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.req-pro-lead {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.req-pro-list {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.req-pro-list li {
+  position: relative;
+  padding-left: 16px;
+}
+.req-pro-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.req-pro-list b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.req-pro-list span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.req-note {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.req-note-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 720px;
+}
+.req-note-copy i {
+  color: var(--accent);
+  font-size: 17px;
+  margin-top: 3px;
+  flex: 0 0 auto;
+}
+.req-note-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.req-note-copy b {
+  color: var(--text);
+  font-weight: 600;
+}
+.req-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.req-note-tag {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .req-pro-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .req-pro-card {
+    padding: 20px 18px;
+    border-radius: 17px;
+  }
+  .req-pro-card h3 {
+    font-size: 22px;
+  }
+  .req-pro-lead {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .req-pro-list {
+    gap: 12px;
+    padding-top: 14px;
+  }
+  .req-pro-list b {
+    font-size: 13px;
+  }
+  .req-pro-list span {
+    font-size: 12px;
+  }
+  .req-note {
+    padding: 16px;
+    gap: 12px;
+  }
+  .req-note-copy p {
+    font-size: 12.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .req-pro-card {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -2738,48 +3000,102 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>С чем могу помочь</h2>
-      <p>Выберите направление, чтобы посмотреть подробнее.</p>
+      <p>Работаю очно во Владивостоке и онлайн со взрослыми от 18 лет. Разбираем ситуации бережно, без оценок и готовых шаблонов.</p>
     </div>
-    <div class="req-mobile-groups req-groups" aria-label="Направления работы">
-      <details class="req-accordion">
-        <summary>
-          <span class="req-accordion-icon"><i class="fa-solid fa-cloud-rain" aria-hidden="true"></i></span>
-          <span class="req-accordion-title">Эмоциональное состояние</span>
-          <span class="req-accordion-count">3 темы</span>
-          <i class="fa-solid fa-chevron-down req-accordion-arrow" aria-hidden="true"></i>
-        </summary>
-        <div class="req-accordion-content">
-          <div class="req-topic"><b>Тревожность и стресс</b><span>Напряжение и тревога</span></div>
-          <div class="req-topic"><b>Выгорание</b><span>Усталость и потеря сил</span></div>
-          <div class="req-topic"><b>Вина и стыд</b><span>Самокритика и переживания</span></div>
+
+    <div class="req-pro-grid" aria-label="Направления работы">
+      <article class="req-pro-card reveal">
+        <div class="req-pro-head">
+          <div class="req-pro-icon" aria-hidden="true"><i class="fa-solid fa-cloud-rain"></i></div>
+          <span class="req-pro-badge">Состояние и кризисы</span>
         </div>
-      </details>
-      <details class="req-accordion">
-        <summary>
-          <span class="req-accordion-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
-          <span class="req-accordion-title">Отношения и близость</span>
-          <span class="req-accordion-count">3 темы</span>
-          <i class="fa-solid fa-chevron-down req-accordion-arrow" aria-hidden="true"></i>
-        </summary>
-        <div class="req-accordion-content">
-          <div class="req-topic"><b>Отношения</b><span>Повторяющиеся сценарии и доверие</span></div>
-          <div class="req-topic"><b>Парные сложности</b><span>Ссоры и непонимание</span></div>
-          <div class="req-topic"><b>Одиночество</b><span>Ощущение, что рядом никого нет</span></div>
+        <h3>Эмоциональное состояние</h3>
+        <p class="req-pro-lead">Когда тревога, усталость или тяжёлые переживания не отпускают и мешают жить спокойно.</p>
+        <ul class="req-pro-list">
+          <li>
+            <b>Тревожность, страхи и стресс</b>
+            <span>Постоянное внутреннее напряжение, навязчивые мысли, паника и невозможность по-настоящему расслабиться.</span>
+          </li>
+          <li>
+            <b>Выгорание и упадок сил</b>
+            <span>Хроническая усталость, апатия, депрессивное состояние и потеря интереса к привычным делам.</span>
+          </li>
+          <li>
+            <b>Кризисы и сложные перемены</b>
+            <span>Развод, переезд, смена работы, утрата привычных ориентиров и поиск устойчивости в новом этапе.</span>
+          </li>
+          <li>
+            <b>Чувство вины, стыда и обиды</b>
+            <span>Жёсткая самокритика, подавленная злость и застревание в болезненных прошлых ситуациях.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="req-pro-card reveal">
+        <div class="req-pro-head">
+          <div class="req-pro-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+          <span class="req-pro-badge">Близость и диалог</span>
         </div>
-      </details>
-      <details class="req-accordion">
-        <summary>
-          <span class="req-accordion-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
-          <span class="req-accordion-title">Самооценка и перемены</span>
-          <span class="req-accordion-count">3 темы</span>
-          <i class="fa-solid fa-chevron-down req-accordion-arrow" aria-hidden="true"></i>
-        </summary>
-        <div class="req-accordion-content">
-          <div class="req-topic"><b>Самооценка</b><span>Уверенность и внутренний критик</span></div>
-          <div class="req-topic"><b>Сепарация</b><span>Личные границы и отношения с родителями</span></div>
-          <div class="req-topic"><b>Кризисы и перемены</b><span>Поиск опоры и принятие решений</span></div>
+        <h3>Отношения и коммуникация</h3>
+        <p class="req-pro-lead">Когда в общении с близкими повторяются одни и те же конфликты, а доверие и контакт теряются.</p>
+        <ul class="req-pro-list">
+          <li>
+            <b>Сложности в паре и семье</b>
+            <span>Частые ссоры, недопонимание, ревность, эмоциональная дистанция и поиск общего языка.</span>
+          </li>
+          <li>
+            <b>Повторяющиеся сценарии</b>
+            <span>Созависимость, выбор неподходящих партнёров, страх близости или болезненное чувство одиночества.</span>
+          </li>
+          <li>
+            <b>Личные границы</b>
+            <span>Трудности в том, чтобы говорить «нет», отстаивать свою позицию без чувства вины и не растворяться в других.</span>
+          </li>
+          <li>
+            <b>Сепарация и отношения с родителями</b>
+            <span>Давление семейных ожиданий, зависимость от одобрения близких и выстраивание взрослой автономии.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="req-pro-card reveal">
+        <div class="req-pro-head">
+          <div class="req-pro-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
+          <span class="req-pro-badge">Опоры и выбор</span>
         </div>
-      </details>
+        <h3>Самооценка и поиск себя</h3>
+        <p class="req-pro-lead">Когда важно лучше понять собственные мотивы, укрепить внутреннюю опору и принимать решения осознанно.</p>
+        <ul class="req-pro-list">
+          <li>
+            <b>Самооценка и уверенность</b>
+            <span>Сомнения в своей ценности, синдром самозванца и зависимость настроения от чужой оценки.</span>
+          </li>
+          <li>
+            <b>Непонимание, чего хочу</b>
+            <span>Растерянность, потеря вкуса к жизни, ощущение чужого сценария и сомнения в выборе пути.</span>
+          </li>
+          <li>
+            <b>Запросы студентов и молодых взрослых</b>
+            <span>Учебная перегрузка, тревога перед будущим, адаптация и поиск своего места во взрослой жизни.</span>
+          </li>
+          <li>
+            <b>Скрытые мотивы и привычные реакции</b>
+            <span>Осознание неочевидных паттернов поведения, чтобы превратить болезненный опыт в опору и ресурс.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="req-note reveal">
+      <div class="req-note-copy">
+        <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+        <p><b>Не обязательно формулировать запрос идеально.</b> Можно прийти просто с ощущением, что «сейчас тяжело и хочется по-другому» — мы спокойно разберёмся вместе на первой встрече.</p>
+      </div>
+      <div class="req-note-tags">
+        <span class="req-note-tag">Конфиденциально</span>
+        <span class="req-note-tag">В вашем темпе</span>
+        <span class="req-note-tag">Очно и онлайн</span>
+      </div>
     </div>
   </div>
 </section>
@@ -2793,27 +3109,27 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
     </div>
     <div class="svc-grid">
       <div class="svc-card reveal">
-        <i class="fa-solid fa-user"></i>
+        <i class="fa-solid fa-mug-hot"></i>
         <h3>Встреча-знакомство</h3>
-        <p>Знакомимся, обсуждаем запрос и решаем, комфортно ли продолжать работу.</p>
-        <div class="svc-price">2 500 ₽<small>50 минут</small></div>
+        <p>Цель такой консультации понять, комфортно ли общение, попадает ли ваш запрос в сферу моей компетенции. Результат встречи — принять решение (да/нет) о дальнейшей работе.</p>
+        <div class="svc-price">3 000 ₽<small>50 минут</small></div>
       </div>
       <div class="svc-card reveal">
         <i class="fa-solid fa-user"></i>
-        <h3>Индивидуальная сессия</h3>
-        <p>Работаем с вашим запросом в комфортном для вас темпе.</p>
-        <div class="svc-price">4 500 ₽<small>1 час – 1 час 20 минут</small></div>
+        <h3>Индивидуальная консультация</h3>
+        <p>Для тех, кто хочет лучше понять себя, наладить более гармоничные отношения, снизить тревогу, страхи, укрепить опоры.</p>
+        <div class="svc-price">5 000 ₽<small>1 час 15 минут</small></div>
       </div>
       <div class="svc-card reveal">
         <i class="fa-solid fa-user-group"></i>
         <h3>Парная консультация</h3>
-        <p>Помогаю услышать друг друга и спокойнее договариваться.</p>
-        <div class="svc-price">6 500 ₽<small>1 час 30 минут – 1 час 50 минут</small></div>
+        <p>Подходит для тех, кто хочет укрепить свои отношения, достичь большей близости, доверия и понимания. Парная терапия может быть использована для всех пар, независимо от гендера.</p>
+        <div class="svc-price">7 000 ₽<small>1 час 45 минут</small></div>
       </div>
       <div class="svc-card reveal">
         <i class="fa-solid fa-dice-d20"></i>
         <h3>Трансформационные игры</h3>
-        <p>Игровой формат, который помогает исследовать запрос и находить новые решения.</p>
+        <p>«Формула Исцеления», «Лабиринты Сознания». Игры в индивидуальном формате и в группах по 2–3 человека. Мягкий способ найти ответы и пути решения.</p>
         <div class="svc-price">3 500 ₽<small>1,5–2,5 часа</small></div>
       </div>
     </div>
