@@ -3732,10 +3732,12 @@ header.is-scrolled {
 
 .success-section {
   position: relative;
-  padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 8vw, 96px);
+  padding: clamp(64px, 8.5vw, 96px) 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
   background:
-    radial-gradient(640px 420px at 22% 48%, rgba(146, 114, 214, .042), transparent 76%),
-    radial-gradient(560px 360px at 84% 68%, rgba(82, 98, 184, .034), transparent 76%);
+    radial-gradient(640px 420px at 22% 48%, rgba(146, 114, 214, .045), transparent 76%),
+    radial-gradient(560px 360px at 84% 68%, rgba(82, 98, 184, .036), transparent 76%),
+    rgba(13, 11, 25, .62);
 }
 .success-grid {
   display: grid;
