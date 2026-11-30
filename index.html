@@ -2142,6 +2142,196 @@ html[data-theme="light"] {
     padding: 4px 12px 10px;
   }
 }
+
+/* =================================
+   ABOUT MEDIA & QUOTE
+   ================================= */
+.about-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.about-quote {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--card);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text);
+}
+@media (max-width: 960px) {
+  .about-media {
+    width: min(100%, 420px);
+  }
+}
+@media (max-width: 640px) {
+  .about-media {
+    width: 100%;
+    gap: 12px;
+  }
+  .about-quote {
+    padding: 15px 16px;
+    border-radius: 14px;
+    font-size: 18px;
+  }
+}
+
+/* =================================
+   CTA BUTTONS & EMERGING SOCIALS
+   ================================= */
+.hero {
+  overflow: visible;
+}
+.hero-bg {
+  overflow: hidden;
+}
+.hero-copy {
+  position: relative;
+  z-index: 20;
+}
+.about-text {
+  position: relative;
+  z-index: 20;
+}
+.hero-cta .btn,
+.about-cta {
+  border-radius: 12px;
+}
+.hero-cta .btn-primary:hover,
+.about-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px rgba(120, 90, 200, .34), 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+html[data-theme="light"] .hero-cta .btn-primary:hover,
+html[data-theme="light"] .about-cta:hover {
+  box-shadow: 0 12px 28px rgba(164, 85, 61, .28), 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.hero-cta .btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
+}
+.cta-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cta-menu-wrap.is-open {
+  z-index: 40;
+}
+.cta-menu-wrap.is-open .cta-trigger {
+  box-shadow: 0 12px 28px rgba(120, 90, 200, .34), 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+html[data-theme="light"] .cta-menu-wrap.is-open .cta-trigger {
+  box-shadow: 0 12px 28px rgba(164, 85, 61, .28), 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.cta-socials {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card-solid);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px) scale(.94);
+  transform-origin: top left;
+  transition: opacity .22s ease, transform .28s cubic-bezier(.22, 1, .36, 1), visibility .22s ease;
+}
+.cta-menu-wrap.is-open .cta-socials {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.cta-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-8px) scale(.92);
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease;
+}
+.cta-menu-wrap.is-open .cta-social {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.cta-menu-wrap.is-open .cta-social:nth-child(1) { transition-delay: .03s; }
+.cta-menu-wrap.is-open .cta-social:nth-child(2) { transition-delay: .08s; }
+.cta-menu-wrap.is-open .cta-social:nth-child(3) { transition-delay: .13s; }
+.cta-social:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cta-social .fa-whatsapp { color: #2fb56b; font-size: 16px; }
+.cta-social .fa-telegram { color: #3d9fd6; font-size: 16px; }
+html[data-theme="light"] .cta-social .fa-whatsapp { color: #1e8a4c; }
+html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
+.cta-social .max-brand-icon { width: 18px; height: 18px; flex-basis: 18px; border-radius: 5px; }
+@media (max-width: 640px) {
+  .hero-cta .cta-menu-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hero-cta .cta-menu-wrap .btn-primary {
+    width: 100%;
+    border-radius: 12px;
+  }
+  .hero-cta .btn-ghost {
+    border-radius: 10px;
+    padding: 10px 8px;
+  }
+  .cta-menu-about {
+    width: 100%;
+  }
+  .cta-socials {
+    max-width: calc(100vw - 36px);
+    gap: 6px;
+    padding: 7px;
+    border-radius: 12px;
+  }
+  .cta-social {
+    padding: 9px 11px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-cta .cta-menu-wrap {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-socials,
+  .cta-social {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -2200,7 +2390,17 @@ html[data-theme="light"] {
         <span class="chip">Самооценка</span>
       </div>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary" data-open-fab><i class="fa-regular fa-calendar-check"></i> Записаться на консультацию</a>
+        <div class="cta-menu-wrap" data-cta-menu>
+          <button type="button" class="btn btn-primary cta-trigger" aria-expanded="false">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            <span>Записаться на консультацию</span>
+          </button>
+          <div class="cta-socials" aria-hidden="true">
+            <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+            <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+            <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
+          </div>
+        </div>
         <a href="#services" class="btn btn-ghost">Услуги и цены</a>
       </div>
     </div>
@@ -2265,11 +2465,16 @@ html[data-theme="light"] {
 <section id="about" class="about-section">
   <div class="wrap about-grid">
 
-    <div class="about-photo reveal">
-      <img src="pic2.jpg"
-           alt="Елена Смирнова — практический психолог"
-           loading="lazy"
-           decoding="async">
+    <div class="about-media reveal">
+      <div class="about-photo">
+        <img src="pic2.jpg"
+             alt="Елена Смирнова — практический психолог"
+             loading="lazy"
+             decoding="async">
+      </div>
+      <blockquote class="about-quote">
+        «Иногда кризис ощущается как разрушение. Но именно в нём появляется шанс перестроить жизнь по-новому — более честно и по-своему.»
+      </blockquote>
     </div>
 
     <div class="about-text reveal">
@@ -2294,10 +2499,21 @@ html[data-theme="light"] {
         и умею выстраивать комфортное общение.
       </p>
 
+      <p>
+        Моя работа похожа на тонкую дипломатию: помогаю находить баланс там, где сейчас царит хаос,
+        и выстраивать союзы — прежде всего союз с собой. При этом не сглаживаю острые углы ради спокойствия:
+        если нужно, мы смотрим в самые неудобные места, потому что именно там спрятаны настоящие причины повторяющихся проблем.
+      </p>
+
+      <p>
+        Я умею видеть скрытые мотивы и привычные реакции, которые управляют решениями,
+        и помогаю превратить болезненный опыт не в клеймо, а в ресурс — чтобы из «пепла» кризиса вырастало что-то новое и сильное.
+      </p>
+
       <div class="about-highlights">
 
         <div class="about-highlight">
-          <strong>2500+</strong>
+          <strong>2700+</strong>
           <span>часов профессионального обучения</span>
         </div>
 
@@ -2469,7 +2685,7 @@ html[data-theme="light"] {
             <div>
               <span class="experience-dot"></span>
               <section>
-                <b>Работа в общественной организацит социальной поддержки «Живая надежда»</b>
+                <b>Работа в общественной организации социальной поддержки «Живая надежда»</b>
                 <small>С июля 2026 года</small>
               </section>
             </div>
@@ -2479,10 +2695,17 @@ html[data-theme="light"] {
 
       </div>
 
-      <a href="#contact" class="btn btn-primary about-cta" data-open-fab>
-        <i class="fa-regular fa-comments"></i>
-        Записаться на консультацию
-      </a>
+      <div class="cta-menu-wrap cta-menu-about" data-cta-menu>
+        <button type="button" class="btn btn-primary about-cta cta-trigger" aria-expanded="false">
+          <i class="fa-regular fa-comments" aria-hidden="true"></i>
+          <span>Записаться на консультацию</span>
+        </button>
+        <div class="cta-socials" aria-hidden="true">
+          <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+          <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+          <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -2749,19 +2972,8 @@ html[data-theme="light"] {
     fabOptions.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setFabOpen(false));
     });
-    document.querySelectorAll('[data-open-fab]').forEach((trigger) => {
-      trigger.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        setFabOpen(true);
-      });
-    });
     document.addEventListener('click', (event) => {
-      if (
-        fabStack.classList.contains('is-open') &&
-        !fabStack.contains(event.target) &&
-        !event.target.closest('[data-open-fab]')
-      ) {
+      if (fabStack.classList.contains('is-open') && !fabStack.contains(event.target)) {
         setFabOpen(false);
       }
     });
@@ -2772,6 +2984,58 @@ html[data-theme="light"] {
       }
     });
   }
+
+  // Inline emerging social buttons under primary CTA buttons.
+  const ctaMenus = Array.from(document.querySelectorAll('[data-cta-menu]'));
+  function setCtaMenuOpen(menu, open) {
+    const trigger = menu.querySelector('.cta-trigger');
+    const tray = menu.querySelector('.cta-socials');
+    menu.classList.toggle('is-open', open);
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    if (tray) {
+      tray.setAttribute('aria-hidden', String(!open));
+      tray.querySelectorAll('a').forEach((link) => {
+        link.tabIndex = open ? 0 : -1;
+      });
+    }
+  }
+  ctaMenus.forEach((menu) => {
+    const trigger = menu.querySelector('.cta-trigger');
+    const tray = menu.querySelector('.cta-socials');
+    setCtaMenuOpen(menu, false);
+    if (trigger) {
+      trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const willOpen = !menu.classList.contains('is-open');
+        ctaMenus.forEach((other) => {
+          if (other !== menu) setCtaMenuOpen(other, false);
+        });
+        setCtaMenuOpen(menu, willOpen);
+      });
+    }
+    if (tray) {
+      tray.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setCtaMenuOpen(menu, false));
+      });
+    }
+  });
+  document.addEventListener('click', (event) => {
+    ctaMenus.forEach((menu) => {
+      if (menu.classList.contains('is-open') && !menu.contains(event.target)) {
+        setCtaMenuOpen(menu, false);
+      }
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      ctaMenus.forEach((menu) => {
+        if (menu.classList.contains('is-open')) {
+          setCtaMenuOpen(menu, false);
+          menu.querySelector('.cta-trigger')?.focus();
+        }
+      });
+    }
+  });
 
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
