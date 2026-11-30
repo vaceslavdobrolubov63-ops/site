@@ -3846,6 +3846,43 @@ header.is-scrolled {
     width: 100%;
   }
 }
+/* Убираем жесткую рамку у контейнеров фото */
+.hero-photo .frame,
+.about-photo,
+.success-photo {
+  background: transparent;
+  border: none;
+  box-shadow: none; /* если нужна легкая тень — можно потом вернуть очень мягкую */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Плавное растворение краев фото */
+.hero-photo img,
+.about-photo img,
+.success-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 92% at center,
+    rgba(0, 0, 0, 1) 72%,
+    rgba(0, 0, 0, 0.96) 82%,
+    rgba(0, 0, 0, 0.65) 90%,
+    rgba(0, 0, 0, 0.25) 96%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 92% at center,
+    rgba(0, 0, 0, 1) 72%,
+    rgba(0, 0, 0, 0.96) 82%,
+    rgba(0, 0, 0, 0.65) 90%,
+    rgba(0, 0, 0, 0.25) 96%,
+    transparent 100%
+  );
+}
 </style>
 </head>
 <body>
