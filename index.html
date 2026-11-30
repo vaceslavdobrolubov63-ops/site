@@ -2236,22 +2236,25 @@ html[data-theme="light"] .cta-menu-wrap.is-open .cta-trigger {
 }
 .cta-socials {
   position: absolute;
-  top: calc(100% + 10px);
+  top: auto;
+  bottom: calc(100% + 10px);
   left: 0;
   z-index: 45;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--card-solid);
-  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 100%;
+  width: max-content;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-10px) scale(.94);
-  transform-origin: top left;
+  transform: translateY(10px) scale(.95);
+  transform-origin: bottom left;
   transition: opacity .22s ease, transform .28s cubic-bezier(.22, 1, .36, 1), visibility .22s ease;
 }
 .cta-menu-wrap.is-open .cta-socials {
@@ -2263,18 +2266,24 @@ html[data-theme="light"] .cta-menu-wrap.is-open .cta-trigger {
 .cta-social {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--chip-bg);
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: var(--card-solid);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
   opacity: 0;
-  transform: translateY(-8px) scale(.92);
-  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease;
+  transform: translateY(10px) scale(.92);
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+html[data-theme="light"] .cta-social {
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(60, 40, 80, .14);
 }
 .cta-menu-wrap.is-open .cta-social {
   opacity: 1;
@@ -2286,13 +2295,18 @@ html[data-theme="light"] .cta-menu-wrap.is-open .cta-trigger {
 .cta-social:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--card-solid));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .32), 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
-.cta-social .fa-whatsapp { color: #2fb56b; font-size: 16px; }
-.cta-social .fa-telegram { color: #3d9fd6; font-size: 16px; }
+html[data-theme="light"] .cta-social:hover {
+  background: color-mix(in srgb, var(--accent-soft) 55%, #ffffff);
+  box-shadow: 0 12px 26px rgba(60, 40, 80, .18), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.cta-social .fa-whatsapp { color: #2fb56b; font-size: 15px; }
+.cta-social .fa-telegram { color: #3d9fd6; font-size: 15px; }
 html[data-theme="light"] .cta-social .fa-whatsapp { color: #1e8a4c; }
 html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
-.cta-social .max-brand-icon { width: 18px; height: 18px; flex-basis: 18px; border-radius: 5px; }
+.cta-social .max-brand-icon { width: 17px; height: 17px; flex-basis: 17px; border-radius: 5px; }
 @media (max-width: 640px) {
   .hero-cta .cta-menu-wrap {
     flex: 1 1 auto;
@@ -2310,13 +2324,13 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
     width: 100%;
   }
   .cta-socials {
+    grid-template-columns: repeat(3, auto);
     max-width: calc(100vw - 36px);
     gap: 6px;
-    padding: 7px;
-    border-radius: 12px;
   }
   .cta-social {
     padding: 9px 11px;
+    border-radius: 11px;
     font-size: 12.5px;
     gap: 6px;
   }
@@ -2379,7 +2393,7 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="eyebrow">Психолог · Владивосток</span>
-      <h1>Не обязательно <em>справляться</em> со всем в одиночку.</h1>
+      <h1>С кризисом <em>не обязательно</em> справляться в одиночку.</h1>
 <p class="hero-sub">
   Помогаю разобраться в тревоге, отношениях и сложных переменах —
   бережно и в вашем темпе.
@@ -2410,7 +2424,7 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
         <img src="pic1.jpg" alt="Портрет психолога" loading="eager" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-badge">
-        <div><b>Елена Смирнова</b><span>Практикующий психолог · онлайн и оффлайн</span></div>
+        <div><b>Елена Смирнова</b><span>Практикующий психолог · оффлайн и онлайн</span></div>
       </div>
     </div>
   </div>
