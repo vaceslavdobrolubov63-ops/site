@@ -2219,14 +2219,14 @@ html[data-theme="light"] .about-cta:hover {
   background: var(--accent-soft);
   box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
 }
+.hero-cta {
+  align-items: flex-end;
+}
 .cta-menu-wrap {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
-}
-.cta-menu-wrap.is-open {
-  z-index: 40;
+  align-items: stretch;
 }
 .cta-menu-wrap.is-open .cta-trigger {
   box-shadow: 0 12px 28px rgba(120, 90, 200, .34), 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent);
@@ -2234,56 +2234,48 @@ html[data-theme="light"] .about-cta:hover {
 html[data-theme="light"] .cta-menu-wrap.is-open .cta-trigger {
   box-shadow: 0 12px 28px rgba(164, 85, 61, .28), 0 0 0 2px color-mix(in srgb, var(--accent) 42%, transparent);
 }
-.cta-socials {
-  position: absolute;
-  top: auto;
-  bottom: calc(100% + 10px);
-  left: 0;
-  z-index: 45;
+.cta-socials-collapse {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-width: 100%;
-  width: max-content;
-  gap: 7px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  grid-template-rows: 0fr;
+  width: 100%;
+  margin-bottom: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(10px) scale(.95);
-  transform-origin: bottom left;
-  transition: opacity .22s ease, transform .28s cubic-bezier(.22, 1, .36, 1), visibility .22s ease;
+  transition: grid-template-rows .3s cubic-bezier(.22, 1, .36, 1), margin-bottom .3s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, visibility .22s ease;
 }
-.cta-menu-wrap.is-open .cta-socials {
+.cta-menu-wrap.is-open .cta-socials-collapse {
+  grid-template-rows: 1fr;
+  margin-bottom: 8px;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
+}
+.cta-socials {
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px 0;
 }
 .cta-social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 11px 10px;
+  gap: 5px;
+  height: 44px;
+  padding: 0 7px;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
-  background: var(--card-solid);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--accent-soft);
   color: var(--text);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
   opacity: 0;
-  transform: translateY(10px) scale(.92);
-  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease, box-shadow .2s ease;
-}
-html[data-theme="light"] .cta-social {
-  background: #ffffff;
-  box-shadow: 0 10px 24px rgba(60, 40, 80, .14);
+  transform: translateY(8px) scale(.94);
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background .2s ease;
 }
 .cta-menu-wrap.is-open .cta-social {
   opacity: 1;
@@ -2295,12 +2287,7 @@ html[data-theme="light"] .cta-social {
 .cta-social:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent-soft) 70%, var(--card-solid));
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .32), 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
-}
-html[data-theme="light"] .cta-social:hover {
-  background: color-mix(in srgb, var(--accent-soft) 55%, #ffffff);
-  box-shadow: 0 12px 26px rgba(60, 40, 80, .18), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .cta-social .fa-whatsapp { color: #2fb56b; font-size: 15px; }
 .cta-social .fa-telegram { color: #3d9fd6; font-size: 15px; }
@@ -2308,6 +2295,9 @@ html[data-theme="light"] .cta-social .fa-whatsapp { color: #1e8a4c; }
 html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
 .cta-social .max-brand-icon { width: 17px; height: 17px; flex-basis: 17px; border-radius: 5px; }
 @media (max-width: 640px) {
+  .hero-cta {
+    align-items: flex-end;
+  }
   .hero-cta .cta-menu-wrap {
     flex: 1 1 auto;
     min-width: 0;
@@ -2324,24 +2314,39 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
     width: 100%;
   }
   .cta-socials {
-    grid-template-columns: repeat(3, auto);
-    max-width: calc(100vw - 36px);
     gap: 6px;
   }
   .cta-social {
-    padding: 9px 11px;
+    height: 42px;
+    padding: 0 8px;
     border-radius: 11px;
-    font-size: 12.5px;
-    gap: 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 480px) {
+  .hero-cta .cta-social span {
+    display: none;
+  }
+  .hero-cta .cta-social i {
+    font-size: 17px;
+  }
+  .hero-cta .cta-social .max-brand-icon {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
   }
 }
 @media (max-width: 360px) {
   .hero-cta .cta-menu-wrap {
     flex: 1 1 100%;
   }
+  .hero-cta .cta-social span {
+    display: inline;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-socials,
+  .cta-socials-collapse,
   .cta-social {
     transition: none;
   }
@@ -2405,15 +2410,17 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
       </div>
       <div class="hero-cta">
         <div class="cta-menu-wrap" data-cta-menu>
+          <div class="cta-socials-collapse" aria-hidden="true">
+            <div class="cta-socials">
+              <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+              <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+              <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
+            </div>
+          </div>
           <button type="button" class="btn btn-primary cta-trigger" aria-expanded="false">
             <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
             <span>Записаться на консультацию</span>
           </button>
-          <div class="cta-socials" aria-hidden="true">
-            <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
-            <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
-            <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
-          </div>
         </div>
         <a href="#services" class="btn btn-ghost">Услуги и цены</a>
       </div>
@@ -2709,15 +2716,17 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
       </div>
 
       <div class="cta-menu-wrap cta-menu-about" data-cta-menu>
+        <div class="cta-socials-collapse" aria-hidden="true">
+          <div class="cta-socials">
+            <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+            <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+            <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
+          </div>
+        </div>
         <button type="button" class="btn btn-primary about-cta cta-trigger" aria-expanded="false">
           <i class="fa-regular fa-comments" aria-hidden="true"></i>
           <span>Записаться на консультацию</span>
         </button>
-        <div class="cta-socials" aria-hidden="true">
-          <a class="cta-social" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
-          <a class="cta-social" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer" tabindex="-1"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span></a>
-          <a class="cta-social" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"><span>MAX</span></a>
-        </div>
       </div>
 
     </div>
@@ -3002,7 +3011,7 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
   const ctaMenus = Array.from(document.querySelectorAll('[data-cta-menu]'));
   function setCtaMenuOpen(menu, open) {
     const trigger = menu.querySelector('.cta-trigger');
-    const tray = menu.querySelector('.cta-socials');
+    const tray = menu.querySelector('.cta-socials-collapse') || menu.querySelector('.cta-socials');
     menu.classList.toggle('is-open', open);
     if (trigger) trigger.setAttribute('aria-expanded', String(open));
     if (tray) {
