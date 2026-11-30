@@ -3842,6 +3842,48 @@ header.is-scrolled {
     width: 100%;
   }
 }
+.hero-photo .frame,
+.about-section .about-photo,
+.about-photo,
+.success-photo {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.hero-photo .frame img,
+.about-section .about-photo img,
+.about-photo img,
+.success-photo img {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 82%, transparent 100%),
+    radial-gradient(ellipse 94% 92% at 50% 48%, #000 62%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 82%, transparent 100%),
+    radial-gradient(ellipse 94% 92% at 50% 48%, #000 62%, transparent 98%);
+  mask-composite: intersect;
+}
+.hero-photo .hero-badge,
+.success-photo .success-badge {
+  bottom: 6px;
+}
+@media (max-width: 640px) {
+  .hero-photo .frame,
+  .about-section .about-photo,
+  .about-photo,
+  .success-photo {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero-photo .hero-badge,
+  .success-photo .success-badge {
+    bottom: 2px;
+  }
+}
 </style>
 </head>
 <body>
