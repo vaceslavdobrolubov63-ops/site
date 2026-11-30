@@ -1728,9 +1728,12 @@ html[data-theme="light"] {
 
 .about-highlight strong {
   color: var(--accent);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 29px;
-  line-height: 1;
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
 }
 
 .about-highlight span {
@@ -1937,7 +1940,7 @@ html[data-theme="light"] {
   }
 
   .about-highlight strong {
-    font-size: 26px;
+    font-size: 21px;
   }
 
   .about-highlight span {
@@ -1957,6 +1960,127 @@ html[data-theme="light"] {
 @media (prefers-reduced-motion: reduce) {
   .about-details summary > i {
     transition: none;
+  }
+}
+
+/* =================================
+   COME-WITH — CLIENT REQUESTS BLOCK
+   ================================= */
+.come-section {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.come-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.come-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.come-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.come-card h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0;
+}
+.come-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .come-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+}
+@media (max-width: 960px) {
+  .come-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .come-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .come-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 18px 17px;
+    border-radius: 16px;
+  }
+  .come-icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .come-card h3 {
+    font-size: 20px;
+  }
+  .come-card p {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .come-card {
+    transition: none;
+  }
+}
+
+/* =================================
+   CONTACT MAP
+   ================================= */
+.contact-grid {
+  align-items: center;
+}
+.contact-map {
+  width: 100%;
+  min-width: 0;
+}
+.contact-map-frame {
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--card-solid);
+}
+.contact-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+@media (max-width: 640px) {
+  .contact-map-frame {
+    height: 430px;
   }
 }
 </style>
@@ -2017,7 +2141,7 @@ html[data-theme="light"] {
         <span class="chip">Самооценка</span>
       </div>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary"><i class="fa-regular fa-calendar-check"></i> Записаться на встречу</a>
+        <a href="#contact" class="btn btn-primary" data-open-fab><i class="fa-regular fa-calendar-check"></i> Записаться на консультацию</a>
         <a href="#services" class="btn btn-ghost">Услуги и цены</a>
       </div>
     </div>
@@ -2030,6 +2154,49 @@ html[data-theme="light"] {
         <i class="fa-solid fa-seedling"></i>
         <div><b>Елена Смирнова</b><span>практикующий психолог · 6 лет практики</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== COME WITH ===== -->
+<section id="come-with" class="come-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>С чем ко мне приходят?</h2>
+      <p>Не обязательно формулировать запрос идеально — достаточно обозначить то, что беспокоит сейчас.</p>
+    </div>
+    <div class="come-grid">
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-wind"></i></div>
+        <h3>Тревожность</h3>
+        <p>Постоянное беспокойство, внутреннее напряжение, навязчивые мысли и усталость от тревоги.</p>
+      </article>
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-feather"></i></div>
+        <h3>Самооценка</h3>
+        <p>Неуверенность в себе, строгий внутренний критик и зависимость от оценки окружающих.</p>
+      </article>
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></div>
+        <h3>Непонимание, чего хочу</h3>
+        <p>Растерянность, потеря ориентиров, сомнения в своих желаниях и поиске собственного пути.</p>
+      </article>
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-user-group"></i></div>
+        <h3>Сложности в отношениях, в паре и коммуникации</h3>
+        <p>Повторяющиеся конфликты, недопонимание, трудности в близости, диалоге и личных границах.</p>
+      </article>
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>Приходят студенты</h3>
+        <p>Учебное выгорание, адаптация, тревога за будущее и поиск опоры на этапе взросления.</p>
+      </article>
+      <article class="come-card reveal">
+        <div class="come-icon" aria-hidden="true"><i class="fa-solid fa-cloud-rain"></i></div>
+        <h3>Депрессия</h3>
+        <p>Подавленность, упадок сил, апатия и потеря интереса к привычным делам и радости.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -2071,12 +2238,12 @@ html[data-theme="light"] {
       <div class="about-highlights">
 
         <div class="about-highlight">
-          <strong>600+</strong>
+          <strong>2500+</strong>
           <span>часов профессионального обучения</span>
         </div>
 
         <div class="about-highlight">
-          <strong>С 2020</strong>
+          <strong>С 2019</strong>
           <span>года частная практика</span>
         </div>
 
@@ -2193,15 +2360,23 @@ html[data-theme="light"] {
               <span class="experience-dot"></span>
               <section>
                 <b>Частная практика</b>
-                <small>С 2020 года</small>
+                <small>С 2019 года</small>
               </section>
             </div>
 
             <div>
               <span class="experience-dot"></span>
               <section>
-                <b>Работа на сервисе</b>
-                <small>С июля 2025 года</small>
+                <b>Работа онлайн на агрегаторах</b>
+                <small>С июня 2023 года</small>
+              </section>
+            </div>
+
+            <div>
+              <span class="experience-dot"></span>
+              <section>
+                <b>Работа в общественной организацит социальной поддержки «Живая надежда»</b>
+                <small>С июля 2026 года</small>
               </section>
             </div>
 
@@ -2210,9 +2385,9 @@ html[data-theme="light"] {
 
       </div>
 
-      <a href="#contact" class="btn btn-primary about-cta">
+      <a href="#contact" class="btn btn-primary about-cta" data-open-fab>
         <i class="fa-regular fa-comments"></i>
-        Написать Елене
+        Записаться на консультацию
       </a>
 
     </div>
@@ -2278,9 +2453,8 @@ html[data-theme="light"] {
       <p>Очно во Владивостоке и онлайн. Стоимость и время — в каждой карточке.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc-card featured reveal">
-        <span class="svc-tag">Первый шаг</span>
-        <i class="fa-solid fa-hand-holding-heart"></i>
+      <div class="svc-card reveal">
+        <i class="fa-solid fa-user"></i>
         <h3>Встреча-знакомство</h3>
         <p>Знакомимся, обсуждаем запрос и решаем, комфортно ли продолжать работу.</p>
         <div class="svc-price">2 500 ₽<small>50 минут</small></div>
@@ -2308,20 +2482,7 @@ html[data-theme="light"] {
 </section>
 
 
-<!-- ===== PROCESS ===== -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head center reveal">
-      <h2>Всего три шага</h2>
-      <p>Без сложностей и обязательств.</p>
-    </div>
-    <div class="step-grid">
-      <div class="step-card reveal"><div class="step-num">01</div><h3>Напишите</h3><p>Коротко расскажите, что вас волнует.</p></div>
-      <div class="step-card reveal"><div class="step-num">02</div><h3>Познакомимся</h3><p>Обсудим запрос и удобный формат встречи.</p></div>
-      <div class="step-card reveal"><div class="step-num">03</div><h3>Решим вместе</h3><p>Продолжим работу, если вам комфортно.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== REVIEWS ===== -->
 <section id="reviews" class="trust">
@@ -2368,7 +2529,7 @@ html[data-theme="light"] {
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <h2 class="serif" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:8px">Давайте начнём с разговора</h2>
+      <h2 class="serif" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:8px">Начните прямо сейчас!</h2>
       <p style="color:var(--muted);margin-bottom:10px">Выберите удобный способ связи — отвечу лично.</p>
       <div class="contact-item">
   <i class="fa-solid fa-location-dot"></i>
@@ -2391,6 +2552,15 @@ html[data-theme="light"] {
         <a class="msg-btn" href="https://wa.me/79147078435" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
         <a class="msg-btn" href="https://t.me/ElenaSm_VL" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram</a>
         <a class="msg-btn" href="https://max.ru/u/f9LHodD0cOLwQr4nrjHFjn_bSwwecjCOdJMrrUvCmy8fXV8OV-OolJVXdfo" target="_blank" rel="noopener noreferrer"><img src="https://max.ru/s/img/big-logo.png" class="max-brand-icon" alt="" aria-hidden="true"> MAX</a>
+      </div>
+    </div>
+    <div class="contact-map reveal">
+      <div class="contact-map-frame">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?mode=search&oid=135590936399&ol=biz&z=16"
+          title="Яндекс Карты — Психолог Елена Смирнова, Владивосток, ул. Всеволода Сибирцева, 15"
+          loading="lazy"
+          allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -2485,8 +2655,19 @@ html[data-theme="light"] {
     fabOptions.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setFabOpen(false));
     });
+    document.querySelectorAll('[data-open-fab]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        setFabOpen(true);
+      });
+    });
     document.addEventListener('click', (event) => {
-      if (fabStack.classList.contains('is-open') && !fabStack.contains(event.target)) {
+      if (
+        fabStack.classList.contains('is-open') &&
+        !fabStack.contains(event.target) &&
+        !event.target.closest('[data-open-fab]')
+      ) {
         setFabOpen(false);
       }
     });
