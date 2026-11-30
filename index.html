@@ -2083,6 +2083,65 @@ html[data-theme="light"] {
     height: 430px;
   }
 }
+
+/* =================================
+   EDUCATION SUBSECTIONS
+   ================================= */
+.edu-groups {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.edu-subdetails {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+.about-details .edu-subdetails > summary {
+  min-height: 48px;
+  padding: 11px 14px;
+  border-bottom: 0;
+}
+.about-details .edu-subdetails > summary span {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+.about-details .edu-subdetails > summary b {
+  font-size: 13px;
+}
+.about-details .edu-subdetails > summary small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.about-details .edu-subdetails > summary > i {
+  font-size: 11px;
+  transform: rotate(0deg);
+}
+.about-details .edu-subdetails[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.about-details .edu-subdetails[open] > summary > i {
+  transform: rotate(180deg);
+}
+.edu-subdetails .education-list {
+  padding: 4px 14px 10px;
+}
+@media (max-width: 640px) {
+  .edu-groups {
+    padding: 10px 12px 12px;
+  }
+  .about-details .edu-subdetails > summary {
+    min-height: 46px;
+    padding: 10px 12px;
+  }
+  .edu-subdetails .education-list {
+    padding: 4px 12px 10px;
+  }
+}
 </style>
 </head>
 <body>
@@ -2261,87 +2320,122 @@ html[data-theme="light"] {
             <i class="fa-solid fa-chevron-down"></i>
           </summary>
 
-          <ol class="education-list">
+          <div class="edu-groups">
 
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Гештальт, 600 часов</span>
-              <time>2018–2021</time>
-            </li>
+            <details class="edu-subdetails">
+              <summary>
+                <span>
+                  <b>Институты</b>
+                  <small>7 программ</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <ol class="education-list">
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Гештальт, 600 часов</span>
+                  <time>2018–2021</time>
+                </li>
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Семинар «Формула любви. LEVEL 1»</span>
+                  <time>2021</time>
+                </li>
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Семинар «Формула любви. Эротический интеллект»</span>
+                  <time>2021</time>
+                </li>
+                <li>
+                  <b>Институт ДПО гештальт-терапии и практической психологии</b>
+                  <span>«Осознавая эмоции»</span>
+                  <time>2021</time>
+                </li>
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Семинар «6 способов работы со страхом»</span>
+                  <time>2023</time>
+                </li>
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Семинар «Парадоксы созависимости»</span>
+                  <time>2024</time>
+                </li>
+                <li>
+                  <b>Санкт-Петербургский институт Гештальта</b>
+                  <span>Семинар «Власть и подчинение в паре»</span>
+                  <time>2024</time>
+                </li>
+              </ol>
+            </details>
 
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Семинар «Формула любви. LEVEL 1»</span>
-              <time>2021</time>
-            </li>
+            <details class="edu-subdetails">
+              <summary>
+                <span>
+                  <b>Университеты</b>
+                  <small>2 программы</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <ol class="education-list">
+                <li>
+                  <b>Дальневосточный федеральный университет</b>
+                  <span>Основы психологического консультирования в КПТ</span>
+                  <time>2022</time>
+                </li>
+                <li>
+                  <b>МУИЦ</b>
+                  <span>Холистическая целостная практическая психология</span>
+                  <time>2024–2025</time>
+                </li>
+              </ol>
+            </details>
 
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Семинар «Формула любви. Эротический интеллект»</span>
-              <time>2021</time>
-            </li>
+            <details class="edu-subdetails">
+              <summary>
+                <span>
+                  <b>Академии</b>
+                  <small>3 программы</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <ol class="education-list">
+                <li>
+                  <b>Академия экспоненциального коучинга</b>
+                  <span>Метод реактивной трансформации</span>
+                  <time>2022</time>
+                </li>
+                <li>
+                  <b>Академия дополнительного профессионального образования и развития современных компетенций</b>
+                  <span>Метод групповой неизбежности результата, групповой коучинг</span>
+                  <time>2023</time>
+                </li>
+                <li>
+                  <b>Международная академия практического коучинга, менторинга и педагогики DEVO</b>
+                  <span>Метод групповой неизбежности результата</span>
+                  <time>2023</time>
+                </li>
+              </ol>
+            </details>
 
-            <li>
-              <b>Институт ДПО гештальт-терапии и практической психологии</b>
-              <span>«Осознавая эмоции»</span>
-              <time>2021</time>
-            </li>
+            <details class="edu-subdetails">
+              <summary>
+                <span>
+                  <b>Школы и конференции</b>
+                  <small>1 программа</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <ol class="education-list">
+                <li>
+                  <b>Школа развития эмоций</b>
+                  <span>Конференция «Семейные конфликты. Как психологу с ними работать»</span>
+                  <time>2022</time>
+                </li>
+              </ol>
+            </details>
 
-            <li>
-              <b>Школа развития эмоций</b>
-              <span>Конференция «Семейные конфликты. Как психологу с ними работать»</span>
-              <time>2022</time>
-            </li>
-
-            <li>
-              <b>Академия экспоненциального коучинга</b>
-              <span>Метод реактивной трансформации</span>
-              <time>2022</time>
-            </li>
-
-            <li>
-              <b>Дальневосточный федеральный университет</b>
-              <span>Основы психологического консультирования в КПТ</span>
-              <time>2022</time>
-            </li>
-
-            <li>
-              <b>Академия дополнительного профессионального образования и развития современных компетенций</b>
-              <span>Метод групповой неизбежности результата, групповой коучинг</span>
-              <time>2023</time>
-            </li>
-
-            <li>
-              <b>Международная академия практического коучинга, менторинга и педагогики DEVO</b>
-              <span>Метод групповой неизбежности результата</span>
-              <time>2023</time>
-            </li>
-
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Семинар «6 способов работы со страхом»</span>
-              <time>2023</time>
-            </li>
-
-            <li>
-              <b>МУИЦ</b>
-              <span>Холистическая целостная практическая психология</span>
-              <time>2024–2025</time>
-            </li>
-
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Семинар «Парадоксы созависимости»</span>
-              <time>2024</time>
-            </li>
-
-            <li>
-              <b>Санкт-Петербургский институт Гештальта</b>
-              <span>Семинар «Власть и подчинение в паре»</span>
-              <time>2024</time>
-            </li>
-
-          </ol>
+          </div>
         </details>
 
         <!-- ОПЫТ -->
