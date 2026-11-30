@@ -2373,12 +2373,38 @@ html[data-theme="light"] .cta-social .fa-telegram { color: #1f7cb0; }
   z-index: 1;
 }
 .svc-card i,
+.svc-icon-pair,
 .svc-price {
   transition: transform .28s cubic-bezier(.22, 1, .36, 1), color .25s ease;
 }
 .svc-card i {
   display: inline-block;
   width: fit-content;
+}
+.svc-icon-pair {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  height: 22px;
+  margin-bottom: 16px;
+}
+.svc-icon-pair i {
+  margin-bottom: 0;
+  font-size: 20px;
+}
+.svc-icon-pair i:first-child {
+  position: relative;
+  z-index: 2;
+  transform: rotate(-8deg);
+  -webkit-text-stroke: 1.5px var(--card-solid);
+}
+.svc-icon-pair i:last-child {
+  position: relative;
+  z-index: 1;
+  margin-left: -7px;
+  font-size: 16px;
+  opacity: .78;
+  transform: translateY(-2px) rotate(12deg);
 }
 .svc-card:hover {
   transform: translateY(-6px);
@@ -2392,7 +2418,8 @@ html[data-theme="light"] .svc-card:hover {
 .svc-card:hover::before {
   opacity: 1;
 }
-.svc-card:hover i {
+.svc-card:hover > i,
+.svc-card:hover .svc-icon-pair {
   transform: scale(1.12) translateY(-2px);
 }
 .svc-card:hover .svc-price {
@@ -3089,11 +3116,11 @@ html[data-theme="light"] .svc-card:hover {
     <div class="req-note reveal">
       <div class="req-note-copy">
         <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-        <p><b>Не обязательно формулировать запрос идеально.</b> Можно прийти просто с ощущением, что «сейчас тяжело и хочется по-другому» — мы спокойно разберёмся вместе на первой встрече.</p>
+        <p><b>Не обязательно формулировать запрос идеально.</b> Можно прийти просто с ощущением, что «Сейчас тяжело и хочется по-другому» или «Не могу сформулировать тему, но чувствую, что что-то не так».</p>
       </div>
       <div class="req-note-tags">
         <span class="req-note-tag">Конфиденциально</span>
-        <span class="req-note-tag">В вашем темпе</span>
+        <span class="req-note-tag">Безопасно</span>
         <span class="req-note-tag">Очно и онлайн</span>
       </div>
     </div>
@@ -3104,8 +3131,8 @@ html[data-theme="light"] .svc-card:hover {
 <section id="services" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Услуги и цены</h2>
-      <p>Очно во Владивостоке и онлайн. Стоимость и время — в каждой карточке.</p>
+      <h2>Формат работы</h2>
+      <p>Очно во Владивостоке и онлайн.</p>
     </div>
     <div class="svc-grid">
       <div class="svc-card reveal">
@@ -3121,7 +3148,7 @@ html[data-theme="light"] .svc-card:hover {
         <div class="svc-price">5 000 ₽<small>1 час 15 минут</small></div>
       </div>
       <div class="svc-card reveal">
-        <i class="fa-solid fa-user-group"></i>
+        <span class="svc-icon-pair" aria-hidden="true"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-heart"></i></span>
         <h3>Парная консультация</h3>
         <p>Подходит для тех, кто хочет укрепить свои отношения, достичь большей близости, доверия и понимания. Парная терапия может быть использована для всех пар, независимо от гендера.</p>
         <div class="svc-price">7 000 ₽<small>1 час 45 минут</small></div>
