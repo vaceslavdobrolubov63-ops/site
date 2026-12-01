@@ -2999,57 +2999,50 @@ html[data-theme="light"] .svc-outcome-cta .btn-primary:hover {
 #reviews .sec-head p {
   max-width: none;
 }
+.rev-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
 .rev3d-wrap {
   position: relative;
 }
 .rev3d-stage {
   position: relative;
   width: 100%;
-  height: 360px;
-  perspective: 1300px;
+  height: 368px;
   overflow: hidden;
   touch-action: pan-y;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 .rev3d-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 120;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: color-mix(in srgb, var(--card-solid) 86%, transparent);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .24);
-  transform: translateY(-50%);
-  transition: border-color .22s ease, background .22s ease, color .22s ease, transform .22s ease;
-}
-.rev3d-arrow.is-prev {
-  left: max(16px, calc(50% - 775px));
-}
-.rev3d-arrow.is-next {
-  right: max(16px, calc(50% - 775px));
+  transition: border-color .22s ease, background .22s ease, color .22s ease, transform .2s ease;
 }
 .rev3d-arrow:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-text);
-  transform: translateY(-50%) scale(1.06);
+  transform: scale(1.06);
 }
 .rev3d-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(350px, 82vw);
-  height: 310px;
+  width: min(360px, 82vw);
+  height: 320px;
   padding: 22px 22px 20px;
   border-radius: 20px;
   border: 1px solid var(--border);
@@ -3058,20 +3051,12 @@ html[data-theme="light"] .svc-outcome-cta .btn-primary:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  backface-visibility: hidden;
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, border-color .28s ease, box-shadow .28s ease;
+  transition: transform .52s cubic-bezier(.22, 1, .36, 1), opacity .42s ease, border-color .28s ease, box-shadow .28s ease;
   user-select: none;
-}
-html[data-theme="light"] .rev3d-card {
-  background: #ffffff;
-  box-shadow: 0 14px 34px rgba(70, 50, 90, .12);
 }
 .rev3d-card.is-active {
   border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
   box-shadow: 0 22px 48px rgba(0, 0, 0, .32), 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
-}
-html[data-theme="light"] .rev3d-card.is-active {
-  box-shadow: 0 22px 48px rgba(70, 50, 90, .16), 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 .rev3d-card:not(.is-active) {
   cursor: pointer;
@@ -3096,21 +3081,19 @@ html[data-theme="light"] .rev3d-card.is-active {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: 2px;
   margin: 0;
   font-size: 13.5px;
   line-height: 1.62;
   color: var(--text);
   font-style: normal;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .rev3d-text::-webkit-scrollbar {
-  width: 4px;
-}
-.rev3d-text::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 40%, transparent);
+  display: none;
+  width: 0;
+  height: 0;
 }
 .rev3d-card .rev-author {
   margin-top: auto;
@@ -3141,38 +3124,43 @@ html[data-theme="light"] .rev3d-card.is-active {
     gap: 28px;
   }
   .rev-row-head {
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 10px;
+    flex-wrap: nowrap;
+  }
+  .rev-platform-meta {
+    gap: 8px;
+    min-width: 0;
   }
   .rev-platform-badge {
-    font-size: 15px;
+    font-size: 14.5px;
     letter-spacing: -0.01em;
   }
+  .rev-platform-score {
+    gap: 5px;
+  }
   .rev-platform-score strong {
-    font-size: 14px;
+    font-size: 13.5px;
   }
   .rev-platform-score span {
-    font-size: 13px;
+    font-size: 12px;
+  }
+  .rev-controls {
+    gap: 6px;
   }
   .rev3d-stage {
-    height: 340px;
+    height: 344px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
   }
   .rev3d-arrow {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     font-size: 12px;
   }
-  .rev3d-arrow.is-prev {
-    left: 8px;
-  }
-  .rev3d-arrow.is-next {
-    right: 8px;
-  }
   .rev3d-card {
-    width: min(305px, 78vw);
-    height: 296px;
+    width: min(300px, 78vw);
+    height: 300px;
     padding: 18px;
     border-radius: 17px;
     gap: 10px;
@@ -3594,8 +3582,8 @@ header.is-scrolled {
     transform: none;
   }
   .rev3d-arrow:hover {
-    transform: translateY(-50%);
-    background: var(--glass);
+    transform: none;
+    background: color-mix(in srgb, var(--card-solid) 86%, transparent);
     color: var(--text);
   }
   .btn:active,
@@ -3608,7 +3596,7 @@ header.is-scrolled {
     transition: transform .1s ease;
   }
   .rev3d-arrow:active {
-    transform: translateY(-50%) scale(.92);
+    transform: scale(.92);
     background: var(--accent);
     color: var(--accent-text);
     transition: transform .1s ease, background .1s ease, color .1s ease;
@@ -5662,10 +5650,9 @@ header.is-scrolled {
 
       meta.appendChild(badge);
       meta.appendChild(scoreBox);
-      head.appendChild(meta);
 
-      const stageWrap = document.createElement('div');
-      stageWrap.className = 'rev3d-wrap';
+      const controls = document.createElement('div');
+      controls.className = 'rev-controls';
 
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
@@ -5679,16 +5666,28 @@ header.is-scrolled {
       nextBtn.setAttribute('aria-label', `${platform.name}: следующий отзыв`);
       nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
 
+      controls.appendChild(prevBtn);
+      controls.appendChild(nextBtn);
+      head.appendChild(meta);
+      head.appendChild(controls);
+
+      const stageWrap = document.createElement('div');
+      stageWrap.className = 'rev3d-wrap';
+
       const stage = document.createElement('div');
       stage.className = 'rev3d-stage';
       stage.setAttribute('aria-roledescription', 'карусель отзывов');
       stage.setAttribute('aria-label', `Отзывы на ${platform.name}`);
 
+      const renderItems = platform.items.length < 6
+        ? [...platform.items, ...platform.items]
+        : platform.items;
       const cards = [];
-      const total = platform.items.length;
+      const prevOffsets = [];
+      const total = renderItems.length;
       let active = 0;
 
-      platform.items.forEach((item, idx) => {
+      renderItems.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'rev3d-card';
 
@@ -5749,41 +5748,57 @@ header.is-scrolled {
 
         stage.appendChild(card);
         cards.push(card);
+        prevOffsets.push(null);
       });
 
-      function render() {
+      function render(instant = false) {
         const mobile = isSmallScreen.matches;
-        const stepX = mobile ? 235 : 295;
+        const baseCardW = cards[0]?.offsetWidth || (mobile ? Math.min(300, window.innerWidth * 0.78) : 360);
+        const stepX = mobile ? baseCardW + 14 : 388;
 
         cards.forEach((card, i) => {
           let d = i - active;
           if (d > total / 2) d -= total;
           if (d < -total / 2) d += total;
 
+          const prevD = prevOffsets[i];
+          const wrapped = !instant && prevD !== null && Math.abs(d - prevD) > 2;
+          prevOffsets[i] = d;
+
           const absD = Math.abs(d);
-          const sign = d >= 0 ? 1 : -1;
-          const x = d * stepX - sign * Math.pow(absD, 1.28) * (mobile ? 12 : 18);
-          const z = d === 0 ? 0 : -(absD * (mobile ? 95 : 102));
-          const rotY = Math.max(-38, Math.min(38, -d * 15));
-          const scale = Math.max(0.7, 1 - absD * 0.09);
-          const maxVisible = mobile ? 1.9 : 2.85;
-          const opacity = Math.max(0, Math.min(1, 1 - Math.max(0, absD - (maxVisible - 1.0)) / 1.0));
+          const x = d * stepX;
+          const scale = d === 0 ? 1 : Math.max(0.82, 1 - absD * 0.08);
+          let opacity = 0;
+          if (d === 0) opacity = 1;
+          else if (absD === 1) opacity = mobile ? 0.56 : 0.68;
+          else if (absD === 2) opacity = mobile ? 0 : 0.28;
+
+          if (wrapped) {
+            card.style.transition = 'none';
+          }
 
           card.classList.toggle('is-active', d === 0);
           card.setAttribute('aria-hidden', String(opacity < 0.08));
           card.style.transform = d === 0
-            ? 'translate(-50%, -50%)'
-            : `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            ? 'translate(-50%, -50%) scale(1)'
+            : `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
           card.style.opacity = opacity.toFixed(3);
           card.style.visibility = opacity > 0.02 ? 'visible' : 'hidden';
-          card.style.zIndex = String(Math.max(1, Math.round(100 - absD * 20)));
+          card.style.zIndex = String(Math.max(1, Math.round(100 - absD * 10)));
           card.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+
+          if (wrapped) {
+            void card.offsetWidth;
+            requestAnimationFrame(() => {
+              card.style.transition = '';
+            });
+          }
         });
       }
 
       function goTo(index) {
         active = ((index % total) + total) % total;
-        render();
+        render(false);
       }
 
       prevBtn.addEventListener('click', () => goTo(active - 1));
@@ -5805,17 +5820,18 @@ header.is-scrolled {
         }
       }, { passive: true });
 
-      stageWrap.appendChild(prevBtn);
       stageWrap.appendChild(stage);
-      stageWrap.appendChild(nextBtn);
       row.appendChild(head);
       row.appendChild(stageWrap);
       reviewsRoot.appendChild(row);
 
-      render();
-      carouselUpdaters.push(render);
+      render(true);
+      carouselUpdaters.push(() => render(true));
     });
 
+    window.addEventListener('resize', () => {
+      carouselUpdaters.forEach((fn) => fn());
+    }, { passive: true });
     isSmallScreen.addEventListener?.('change', () => {
       carouselUpdaters.forEach((fn) => fn());
     });
