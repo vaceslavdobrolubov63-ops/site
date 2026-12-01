@@ -1990,10 +1990,11 @@ html[data-theme="dark"] {
   text-underline-offset: 4px;
 }
 .contact-map-frame {
-  flex: 1;
+  flex: none;
   width: 100%;
-  min-height: 310px;
-  height: 340px;
+  min-height: 345px;
+  height: 350px;
+  margin-top: 12px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -2010,7 +2011,7 @@ html[data-theme="dark"] {
 }
 .contact-right h3 {
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(22px, 2.3vw, 27px);
+  font-size: clamp(22px, 2.4vw, 28px);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -.015em;
@@ -2019,7 +2020,7 @@ html[data-theme="dark"] {
 }
 .contact-steps {
   list-style: none;
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -2028,15 +2029,15 @@ html[data-theme="dark"] {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 13px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
   font-family: 'Manrope', sans-serif;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.55;
 }
 .contact-step-item:first-child {
-  padding-top: 4px;
+  padding-top: 10px;
 }
 .contact-step-num {
   font-family: 'Manrope', sans-serif;
@@ -2053,7 +2054,7 @@ html[data-theme="dark"] {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
 }
 .contact-actions .cta-socials {
@@ -2104,8 +2105,12 @@ html[data-theme="light"] .contact-call-btn:hover {
   }
   .contact-map-frame {
     flex: none;
-    min-height: 300px;
-    height: 320px;
+    min-height: 345px;
+    height: 350px;
+  }
+  .contact-actions {
+    margin-top: 0;
+    gap: 8px;
   }
 }
 @media (max-width: 640px) {
@@ -2113,14 +2118,18 @@ html[data-theme="light"] .contact-call-btn:hover {
     font-size: clamp(22px, 6vw, 27px);
   }
   .contact-map-frame {
-    min-height: 280px;
-    height: 290px;
+    min-height: 335px;
+    height: 345px;
   }
   .contact-right h3 {
     font-size: 21px;
   }
   .contact-step-item {
+    padding: 13px 0;
     font-size: 14px;
+  }
+  .contact-step-item:first-child {
+    padding-top: 4px;
   }
   .contact-bottom-note {
     font-size: 18px;
@@ -4043,6 +4052,7 @@ header.is-scrolled {
   <a href="#reviews">Отзывы</a>
   <a href="#contact">Контакты</a>
   <div class="mobile-menu-cta">
+  
     <a href="#contact" class="mobile-cta-btn">Записаться на консультацию</a>
     <a href="tel:+79147078435" class="mobile-tel-btn" aria-label="Позвонить"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
   </div>
@@ -4059,7 +4069,7 @@ header.is-scrolled {
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="eyebrow">Психолог · Владивосток</span>
-      <h1>Не&nbsp;обязательно<br><span class="hero-line">справляться со&nbsp;всем</span> <span class="hero-word">в&nbsp;одиночку.</span></h1>
+      <h1>Не&nbsp;обязательно<br><span class="hero-line">справляться со&nbsp;всем</span> <span class="hero-word">в&nbsp;одиночку...</span></h1>
       <p class="hero-sub">
         <span class="hero-sub-lead">Часто <strong>кризис</strong> ощущается как разрушение.</span>
         Но&nbsp;именно в&nbsp;нём есть возможность по&#8209;новому выстроить свою жизнь&nbsp;— более честную и&nbsp;счастливую.
@@ -4075,7 +4085,7 @@ header.is-scrolled {
             </div>
           </div>
           <button type="button" class="btn btn-primary cta-trigger" aria-expanded="false">
-            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+		  <i class="fa-regular fa-comments" aria-hidden="true"></i>
             <span>Записаться на консультацию</span>
           </button>
         </div>
@@ -4534,7 +4544,7 @@ header.is-scrolled {
           </div>
         </div>
         <button type="button" class="btn btn-primary cta-trigger" aria-expanded="false">
-          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          <i class="fa-regular fa-comments" aria-hidden="true"></i>
           <span>Записаться на консультацию</span>
         </button>
       </div>
@@ -4578,6 +4588,7 @@ header.is-scrolled {
               </div>
             </div>
             <button type="button" class="btn btn-primary cta-trigger" aria-expanded="false">
+			<i class="fa-regular fa-comments" aria-hidden="true"></i>
               <span>Записаться на консультацию</span>
             </button>
           </div>
@@ -4620,8 +4631,8 @@ header.is-scrolled {
 
         <div class="contact-map-frame">
           <iframe
-            src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A43.116534%2C%22lon%22%3A131.899965%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22vladivostok%22%7D%2C%22org%22%3A%2270000001066005904%22%7D"
-            title="2ГИС — Психолог Елена Смирнова, Владивосток, ул. Всеволода Сибирцева, 15"
+            src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=135590936399&amp;ol=biz&amp;z=16"
+            title="Яндекс Карты — Психолог Елена Смирнова, Владивосток, ул. Всеволода Сибирцева, 15"
             loading="lazy"
             allowfullscreen></iframe>
         </div>
