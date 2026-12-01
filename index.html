@@ -3237,9 +3237,47 @@ main,
     color-mix(in srgb, var(--bg-soft) 84%, transparent);
 }
 #contact {
+  isolation: isolate;
+  overflow: hidden;
   background:
-    radial-gradient(740px 440px at 82% 24%, rgba(146, 118, 212, .038), transparent 76%),
-    radial-gradient(640px 380px at 18% 80%, rgba(80, 94, 180, .032), transparent 76%);
+    radial-gradient(740px 440px at 82% 24%, rgba(146, 118, 212, .05), transparent 76%),
+    radial-gradient(640px 380px at 18% 80%, rgba(80, 94, 180, .04), transparent 76%);
+}
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('contact-bg.jpg') center center / cover no-repeat;
+  opacity: .56;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .82) 12%, #000 28%, #000 72%, rgba(0, 0, 0, .82) 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .82) 12%, #000 28%, #000 72%, rgba(0, 0, 0, .82) 88%, transparent 100%);
+}
+#contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 62% at 50% 48%, rgba(11, 9, 22, .36) 0%, rgba(11, 9, 22, .68) 100%),
+    linear-gradient(180deg, rgba(11, 9, 22, .48) 0%, rgba(11, 9, 22, .18) 50%, rgba(11, 9, 22, .56) 100%);
+}
+#contact > .wrap {
+  position: relative;
+  z-index: 2;
+}
+#contact .sec-head,
+#contact .contact-info-row,
+#contact .contact-right,
+#contact .contact-bottom-note {
+  text-shadow: 0 1px 12px rgba(8, 5, 20, .72);
+}
+#contact .contact-actions .cta-social {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--accent-soft) 80%, rgba(18, 14, 34, .65));
 }
 @media (max-width: 640px) {
   .ambient-stars {
@@ -3846,18 +3884,16 @@ header.is-scrolled {
     width: 100%;
   }
 }
-/* Убираем жесткую рамку у контейнеров фото */
 .hero-photo .frame,
 .about-photo,
 .success-photo {
   background: transparent;
   border: none;
-  box-shadow: none; /* если нужна легкая тень — можно потом вернуть очень мягкую */
+  box-shadow: none;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Плавное растворение краев фото */
 .hero-photo img,
 .about-photo img,
 .success-photo img {
@@ -3898,7 +3934,7 @@ header.is-scrolled {
     <nav class="nav-links" aria-label="Основная навигация">
       <a href="#about">Обо мне</a>
       <a href="#requests">Запросы</a>
-      <a href="#services">Услуги и цены</a>
+      <a href="#services">Формат работы</a>
       <a href="#reviews">Отзывы</a>
       <a href="#contact">Контакты</a>
     </nav>
@@ -3912,7 +3948,7 @@ header.is-scrolled {
 <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация" aria-hidden="true">
   <a href="#about">Обо мне</a>
   <a href="#requests">Запросы</a>
-  <a href="#services">Услуги и цены</a>
+  <a href="#services">Формат работы</a>
   <a href="#reviews">Отзывы</a>
   <a href="#contact">Контакты</a>
   <div class="mobile-menu-cta">
@@ -4430,12 +4466,12 @@ header.is-scrolled {
       </div>
 
       <div class="success-copy reveal">
-        <h3>Успешно работаю по&nbsp;запросам:</h3>
+        <h3>Запросы с которыми я&nbsp;работаю:</h3>
         <ul class="success-list">
-          <li>Снизить тревожность, страхи, самокритику</li>
-          <li>Укрепить самооценку, опору на себя</li>
+          <li>Снизить тревожность, страхи, самокритику, зависимость от мнения других людей</li>
           <li>Справиться с потоком навязчивых мыслей</li>
-          <li>Справиться с трудными эмоциями (злость, обида, вина, стыд, печаль, ревность)</li>
+          <li>Гармонизировать эмоциональное состояние</li>
+          <li>Укрепить самооценку, почувствовать опору на себя</li>
           <li>Гармонизировать эмоциональное состояние</li>
           <li>Наладить отношения</li>
           <li>Выйти из прокрастинации</li>
@@ -4463,7 +4499,7 @@ header.is-scrolled {
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Что говорят мои клиенты</h2>
-      <p>Реальные оценки и отзывы клиентов на 2ГИС, Яндекс Картах и Профи.ру.</p>
+      <p>Реальные оценки и отзывы клиентов на 2ГИС, Яндекс Картах, Профи.ру.</p>
     </div>
   </div>
   <div class="rev-platforms" id="reviewsPlatforms"></div>
@@ -4519,7 +4555,7 @@ header.is-scrolled {
           </li>
           <li class="contact-step-item">
             <span class="contact-step-num" aria-hidden="true">3</span>
-            <span>Отправьте сообщение, я обязательно вам отвечу!</span>
+            <span>Отправьте сообщение. Отвечаю лично, обычно в течении 3х часов</span>
           </li>
         </ol>
 
@@ -4565,7 +4601,7 @@ header.is-scrolled {
         <h3>Разделы сайта</h3>
         <a href="#about">Обо мне</a>
         <a href="#requests">С чем я работаю</a>
-        <a href="#services">Услуги и цены</a>
+        <a href="#services">Формат работы</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contact">Контакты</a>
       </nav>
