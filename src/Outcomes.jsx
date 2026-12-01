@@ -8,10 +8,10 @@ export default function Outcomes() {
         <div className="success-grid">
           <div className="success-media">
             <div className="success-photo">
-              <img src={pic5} alt="Онлайн и офлайн консультации" loading="lazy" decoding="async" />
+              <img src={pic5} alt="Офлайн и онлайн консультации" loading="lazy" decoding="async" />
               <div className="hero-badge success-badge">
                 <div className="hero-badge-blob">
-                  <div className="hero-badge-copy"><b>Онлайн и офлайн</b><span>консультации</span></div>
+                  <div className="hero-badge-copy"><b>Офлайн и онлайн</b><span>консультации</span></div>
                 </div>
               </div>
             </div>
