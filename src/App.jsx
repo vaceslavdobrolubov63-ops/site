@@ -43,11 +43,11 @@ export default function App() {
       <Header />
       <main id="main" ref={main} tabIndex={-1}>
         <Hero />
-        <ComeWith />
+        <Outcomes />
         <About />
+        <ComeWith />
         <Requests />
         <Services />
-        <Outcomes />
         <Testimonials />
         <Contact />
       </main>

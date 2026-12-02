@@ -14,7 +14,7 @@ export default function Contact() {
               <div className="contact-info-row">
                 <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
                 <div>
-                  <b>Офлайн консультации проходят по адресу:</b>
+                  <h3 className="contact-heading">Офлайн консультации проходят по адресу:</h3>
                   <a href="https://2gis.ru/vladivostok/inside/3519072864049179/firm/70000001066005904?immersive=on" target="_blank" rel="noopener noreferrer">
                     г. Владивосток, ул. Всеволода Сибирцева, д. 15
                   </a>
@@ -27,7 +27,7 @@ export default function Contact() {
           </div>
 
           <div className="contact-right">
-            <h3>Связаться со мной:</h3>
+            <h3 className="contact-heading">Связаться со мной:</h3>
             <ol className="contact-steps">
               <li className="contact-step-item">
                 <span className="contact-step-num" aria-hidden="true">1</span>
