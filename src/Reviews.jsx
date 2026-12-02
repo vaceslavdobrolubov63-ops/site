@@ -28,12 +28,6 @@ function ReviewAuthor({ item, source }) {
   )
 }
 
-function excerpt(text) {
-  if (text.length <= 256) return text
-  const stop = text.lastIndexOf(' ', 252)
-  return `${text.slice(0, stop > 180 ? stop : 252).trimEnd()}…`
-}
-
 function ReviewCarousel({ platform }) {
   const [active, setActive] = useState(0)
   const [drag, setDrag] = useState(0)
@@ -117,7 +111,7 @@ function ReviewCarousel({ platform }) {
       </div>
       </div>
       <div id={stageId} className={`review-stage${drag ? ' is-dragging' : ''}`}
-        style={{ '--tilt': `${drag * 0.1}deg`, '--drag': `${drag}px` }} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
+        style={{ '--review-drag-angle': `${drag * 0.08}deg` }} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onPointerUp={release} onPointerCancel={release} onLostPointerCapture={event => {
           if (event.target === event.currentTarget) release(event)
         }} onPointerLeave={event => {
@@ -127,25 +121,21 @@ function ReviewCarousel({ platform }) {
           const forward = (index - active + items.length) % items.length
           const offset = forward > items.length / 2 ? forward - items.length : forward
           const distance = Math.abs(offset)
-          if (distance > 2) return null
+          if (distance > 3) return null
           const selected = offset === 0
-          const shortText = excerpt(item.text)
           return (
-            <article key={index} className="review-card" data-offset={offset} data-distance={distance}
+            <article key={index} className="review-card" data-distance={distance}
               aria-hidden={selected ? undefined : true}
-              style={{
-                '--position': offset, '--depth': `${-112 * distance}px`,
-                '--angle': `${-22 * offset}deg`, zIndex: 5 - distance,
-              }}
+              style={{ '--review-slot': offset, zIndex: 5 - distance }}
               onClick={() => {
                 if (!selected && !ignoreClick.current) go(offset)
               }}>
               <div className="review-card-top"><span className="review-quote-mark" aria-hidden="true">“</span>
                 <span className="review-stars" aria-hidden="true">★★★★★</span></div>
-              <blockquote>{shortText}</blockquote>
+              <blockquote>{item.text}</blockquote>
               <div className="review-card-bottom">
                 <ReviewAuthor item={item} source={name} />
-                {selected && shortText !== item.text && (
+                {selected && (
                   <button type="button" className="review-more"
                     onClick={() => openReview(item)}>Читать полностью</button>
                 )}

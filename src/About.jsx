@@ -38,13 +38,13 @@ export default function About() {
           <div className="about-highlights">
 
             <div className="about-highlight">
-              <strong>2700+</strong>
-              <span>часов профессионального обучения</span>
+              <strong>с 2019</strong>
+              <span>года частная практика</span>
             </div>
 
             <div className="about-highlight">
-              <strong>с 2019</strong>
-              <span>года частная практика</span>
+              <strong>2700+</strong>
+              <span>часов профессионального обучения</span>
             </div>
 
           </div>
