@@ -30,7 +30,7 @@ export default function Services() {
           </div>
           <div className="svc-card svc-card-featured">
             <i className="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
-            <h3>«Пересборка» — сопровождение в кризисе.</h3>
+            <h3>Сопровождение в кризис.</h3>
             <p>
               Консультации + поддерживающие контакты между ними.<br />
               Когда «мир рухнул, и земля ушла из-под ног».<br />

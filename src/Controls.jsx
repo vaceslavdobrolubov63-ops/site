@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import maxIcon from './max-icon.png'
 
 const contacts = [
   { name: 'WhatsApp', url: 'https://wa.me/79147078435', icon: 'fa-brands fa-whatsapp' },
@@ -46,7 +47,7 @@ function ContactLinks({ floating, onSelect }) {
       target="_blank" rel="noopener noreferrer" aria-label={`Написать в ${name}`} onClick={onSelect}>
       {icon
         ? <i className={icon} aria-hidden="true" />
-        : <span className="max-mark" aria-hidden="true">M</span>}
+        : <img className="max-icon" src={maxIcon} alt="" />}
       {!floating && <span>{name}</span>}
     </a>
   ))
