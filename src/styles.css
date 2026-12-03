@@ -1976,13 +1976,14 @@ html[data-theme="dark"] .about-section .about-text > .about-result:not(.about-in
 }
 .contact-info-row a,
 .contact-step-item > span:last-child {
+  color: var(--accent);
   font-family: 'Manrope', sans-serif;
   font-size: 15.5px;
   font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.6;
 }
 .contact-info-row a {
-  color: var(--accent);
-  font-variant-numeric: lining-nums tabular-nums;
   transition: color .2s ease;
 }
 .contact-info-row a:hover {
